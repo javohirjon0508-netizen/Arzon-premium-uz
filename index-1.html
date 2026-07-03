@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maxfiy Kundalik</title><style>body{font-family:Arial;margin:20px;background:#f2f2f2}#app{display:none}textarea{width:100%;height:120px}button{padding:8px;margin:5px 0}.entry{background:#fff;padding:8px;margin:8px 0;border-radius:6px}</style></head><body>
+<div id="login"><h2>🔒 Maxfiy Kundalik</h2><input id="pin" type="password" placeholder="PIN"><button onclick="login()">Kirish</button><p id="msg"></p></div>
+<div id="app"><h2>📝 Kundalik</h2><textarea id="text"></textarea><br><button onclick="save()">Saqlash</button><div id="list"></div></div>
+<script>
+if(!localStorage.pin){localStorage.pin="1234";}
+function login(){if(pin.value===localStorage.pin){login.style.display="none";app.style.display="block";show()}else msg.textContent="PIN noto'g'ri";}
+function save(){let a=JSON.parse(localStorage.notes||"[]");a.unshift({t:new Date().toLocaleString(),x:text.value});localStorage.notes=JSON.stringify(a);text.value="";show();}
+function del(i){let a=JSON.parse(localStorage.notes||"[]");a.splice(i,1);localStorage.notes=JSON.stringify(a);show();}
+function show(){let a=JSON.parse(localStorage.notes||"[]");list.innerHTML=a.map((e,i)=>`<div class=entry><b>${e.t}</b><br>${e.x.replace(/</g,"&lt;")}<br><button onclick="del(${i})">O'chirish</button></div>`).join("");}
+</script></body></html>
